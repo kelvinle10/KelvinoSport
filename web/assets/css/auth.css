@@ -1,0 +1,258 @@
+/* ============================================================
+   KelvinoSport — Auth CSS (login / register)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    background: #0e0e0e;
+    color: #e5e5e5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ── Auth layout ─────────────────────────────────────────── */
+.auth-page {
+    flex: 1;
+    display: flex;
+    align-items: stretch;
+    min-height: 100vh;
+}
+
+/* Left visual panel */
+.auth-visual {
+    flex: 1;
+    background: linear-gradient(155deg, #1a0404 0%, #2a0808 40%, #0e0e0e 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px;
+    position: relative;
+    overflow: hidden;
+}
+.auth-visual::before {
+    content: '';
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(227,30,36,.25) 0%, transparent 70%);
+    top: -100px;
+    right: -100px;
+}
+.auth-visual-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    color: #fff;
+    margin-bottom: 36px;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-transform: uppercase;
+}
+.auth-visual-logo .logo-icon {
+    width: 36px;
+    height: 36px;
+    background: #e31e24;
+    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+}
+.auth-visual-logo span { color: #e31e24; }
+.auth-tagline {
+    font-size: 38px;
+    font-weight: 900;
+    color: #fff;
+    text-transform: uppercase;
+    line-height: 1.1;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 16px;
+}
+.auth-tagline span { color: #e31e24; }
+.auth-tagline-sub {
+    font-size: 15px;
+    color: #777;
+    text-align: center;
+    max-width: 300px;
+    line-height: 1.6;
+    position: relative;
+    z-index: 1;
+}
+.auth-features {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 40px;
+    position: relative;
+    z-index: 1;
+}
+.auth-feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #aaa;
+    font-size: 14px;
+}
+.auth-feature-dot {
+    width: 8px;
+    height: 8px;
+    background: #e31e24;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* Right form panel */
+.auth-panel {
+    width: 480px;
+    flex-shrink: 0;
+    background: #111;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 48px;
+    border-left: 1px solid #1e1e1e;
+}
+
+.auth-panel-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    color: #fff;
+    margin-bottom: 36px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-transform: uppercase;
+}
+.auth-panel-logo span { color: #e31e24; }
+
+.auth-form-box { width: 100%; }
+.auth-form-box h2 {
+    font-size: 24px;
+    font-weight: 800;
+    color: #fff;
+    margin: 0 0 6px;
+}
+.auth-form-box .auth-welcome {
+    font-size: 14px;
+    color: #666;
+    margin: 0 0 28px;
+}
+
+/* alerts */
+.alert-error {
+    background: rgba(227,30,36,.12);
+    border: 1px solid rgba(227,30,36,.3);
+    color: #ff7a7a;
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+.alert-success {
+    background: rgba(74,222,128,.1);
+    border: 1px solid rgba(74,222,128,.3);
+    color: #4ade80;
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+
+/* form fields */
+.field { margin-bottom: 16px; }
+.field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 7px;
+}
+.field input {
+    width: 100%;
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    color: #fff;
+    padding: 12px 14px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: border-color .2s, box-shadow .2s;
+    outline: none;
+}
+.field input:focus {
+    border-color: #e31e24;
+    box-shadow: 0 0 0 3px rgba(227,30,36,.15);
+}
+.field input::placeholder { color: #444; }
+
+/* 2-col for register */
+.fields-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.auth-submit {
+    width: 100%;
+    background: #e31e24;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+    letter-spacing: 0.3px;
+    transition: background .2s, transform .15s;
+}
+.auth-submit:hover { background: #c2161b; transform: translateY(-1px); }
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+    color: #333;
+    font-size: 12px;
+}
+.auth-divider::before,
+.auth-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #222;
+}
+
+.auth-link {
+    text-align: center;
+    font-size: 13px;
+    color: #666;
+    margin-top: 20px;
+}
+.auth-link a { color: #e31e24; font-weight: 600; }
+.auth-link a:hover { text-decoration: underline; }
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 900px) {
+    .auth-visual { display: none; }
+    .auth-panel {
+        width: 100%;
+        border-left: none;
+        padding: 40px 28px;
+    }
+}

@@ -1,0 +1,92 @@
+/* ============================================================
+   KelvinoSport — Order History & Detail CSS
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+body {
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+}
+
+.orders-wrapper {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 36px 32px;
+}
+
+/* ── Table ───────────────────────────────────────────────── */
+.orders-table {
+    background: #141414;
+    border: 1px solid #1e1e1e;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+.orders-row {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr 1fr 1fr 0.8fr;
+    align-items: center;
+    padding: 14px 20px;
+    border-bottom: 1px solid #1a1a1a;
+    color: #bbb;
+    font-size: 13px;
+    gap: 10px;
+}
+.orders-row:last-child { border-bottom: none; }
+.orders-header-row {
+    background: #111;
+    color: #555;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+.orders-row:not(.orders-header-row):hover { background: #181818; }
+
+/* detail page uses 4 columns */
+.detail-header-row,
+.detail-row {
+    grid-template-columns: 2fr 1fr 0.6fr 1fr;
+}
+.detail-header-row {
+    background: #111;
+    color: #555;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+/* ── Status badges ───────────────────────────────────────── */
+.status-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+.status-pending   { background: #2a1f05; color: #f0b429; }
+.status-confirmed { background: #051828; color: #38bdf8; }
+.status-shipping  { background: #100e28; color: #a78bfa; }
+.status-completed { background: #051a0e; color: #4ade80; }
+.status-cancelled { background: #1a0505; color: #f87171; }
+
+.view-detail-link {
+    color: #e31e24;
+    font-size: 12px;
+    font-weight: 600;
+    transition: opacity .2s;
+}
+.view-detail-link:hover { opacity: .75; }
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 700px) {
+    .orders-row {
+        grid-template-columns: 1fr 1fr;
+        row-gap: 6px;
+    }
+    .orders-header-row { display: none; }
+    .orders-wrapper { padding: 20px 16px; }
+}

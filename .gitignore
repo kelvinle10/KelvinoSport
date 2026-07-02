@@ -1,0 +1,28 @@
+# ==== Build & compiled output (NetBeans/Ant) ====
+/build/
+/dist/
+*.class
+
+# ==== NetBeans project-local settings (máy ai người nấy khác nhau) ====
+/nbproject/private/
+/nbproject/Makefile-*.mk
+/nbproject/Package-*.bash
+
+# ==== Thông tin nhạy cảm - KHÔNG đẩy DB credentials thật lên ====
+src/conf/ConnectDB.properties
+src/java/ConnectDB.properties
+web/WEB-INF/ConnectDB.properties
+build/web/WEB-INF/ConnectDB.properties
+build/web/WEB-INF/classes/ConnectDB.properties
+
+# ==== IDE khác ====
+.idea/
+*.iml
+.vscode/
+
+# ==== OS files ====
+.DS_Store
+Thumbs.db
+
+# ==== Log ====
+*.log

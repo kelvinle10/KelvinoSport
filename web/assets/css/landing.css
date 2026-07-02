@@ -1,0 +1,517 @@
+/* ============================================================
+   KelvinoSport — Landing Page CSS (original)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    background: #0e0e0e;
+    color: #e5e5e5;
+    overflow-x: hidden;
+}
+a { text-decoration: none; color: inherit; }
+img { display: block; max-width: 100%; }
+
+/* ── Landing Header ─────────────────────────────────────── */
+.landing-header {
+    background: rgba(14,14,14,.95);
+    backdrop-filter: blur(8px);
+    padding: 16px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 200;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.landing-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-transform: uppercase;
+}
+.landing-logo .logo-icon {
+    width: 26px; height: 26px;
+    background: #e31e24;
+    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+    flex-shrink: 0;
+}
+.landing-logo span { color: #e31e24; }
+
+.landing-nav {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+.landing-nav a {
+    font-size: 14px;
+    font-weight: 600;
+    color: #bbb;
+    transition: color .2s;
+}
+.landing-nav a:hover { color: #fff; }
+.landing-nav a.active { color: #fff; }
+
+.landing-header-cta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.btn-ghost {
+    font-size: 14px;
+    font-weight: 600;
+    color: #ccc;
+    padding: 8px 18px;
+    border-radius: 6px;
+    border: 1px solid #333;
+    transition: border-color .2s, color .2s;
+}
+.btn-ghost:hover { border-color: #fff; color: #fff; }
+.btn-red {
+    background: #e31e24;
+    color: #fff;
+    padding: 9px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: background .2s;
+}
+.btn-red:hover { background: #c2161b; }
+
+/* ── Hero ───────────────────────────────────────────────── */
+.hero-section {
+    min-height: 100vh;
+    background: #0e0e0e;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 0 60px;
+}
+.hero-section::before {
+    content: '';
+    position: absolute;
+    right: -100px; top: 50%;
+    transform: translateY(-50%);
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(227,30,36,.18) 0%, transparent 70%);
+    pointer-events: none;
+}
+.hero-section::after {
+    content: '';
+    position: absolute;
+    left: -80px; bottom: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(227,30,36,.1) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.hero-left {
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+    padding-top: 80px;
+}
+.hero-tag {
+    display: inline-block;
+    background: rgba(227,30,36,.15);
+    color: #e31e24;
+    border: 1px solid rgba(227,30,36,.3);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 5px 14px;
+    border-radius: 30px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+.hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 6vw, 80px);
+    font-weight: 400;
+    line-height: 1.0;
+    text-transform: uppercase;
+    color: #fff;
+    margin: 0 0 16px;
+    letter-spacing: 2px;
+}
+.hero-title .red { color: #e31e24; }
+.hero-desc {
+    font-size: 17px;
+    color: #999;
+    line-height: 1.6;
+    margin-bottom: 36px;
+    max-width: 440px;
+}
+.hero-cta {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+.btn-primary-hero {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #e31e24;
+    color: #fff;
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    transition: background .2s, transform .15s;
+}
+.btn-primary-hero:hover { background: #c2161b; transform: translateY(-1px); }
+.btn-outline-hero {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: #fff;
+    border: 2px solid #fff;
+    padding: 13px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: background .2s, color .2s;
+}
+.btn-outline-hero:hover { background: #fff; color: #111; }
+
+.hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 52px;
+}
+.stat-item { display: flex; flex-direction: column; }
+.stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 30px;
+    font-weight: 400;
+    color: #fff;
+    letter-spacing: 1px;
+}
+.stat-num em { color: #e31e24; font-style: normal; }
+.stat-lbl { font-size: 12px; color: #666; text-transform: uppercase; letter-spacing: 0.5px; }
+
+.hero-right {
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    width: 55%;
+    overflow: hidden;
+}
+.hero-right img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: .5;
+}
+.hero-right::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 200px;
+    background: linear-gradient(to right, #0e0e0e, transparent);
+    z-index: 1;
+}
+
+/* ── Trust section ──────────────────────────────────────── */
+.trust-section {
+    background: #111;
+    border-top: 1px solid #1e1e1e;
+    border-bottom: 1px solid #1e1e1e;
+    padding: 28px 60px;
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+.trust-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.trust-icon {
+    width: 42px; height: 42px;
+    background: rgba(227,30,36,.12);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    color: #e31e24;
+    flex-shrink: 0;
+}
+.trust-item strong { font-size: 14px; color: #fff; display: block; }
+.trust-item span   { font-size: 12px; color: #666; }
+
+/* ── Section helpers ────────────────────────────────────── */
+.section { padding: 80px 60px; }
+
+.section-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #e31e24;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+.section-title {
+    font-size: 36px;
+    font-weight: 800;
+    color: #fff;
+    text-transform: uppercase;
+    margin: 0 0 40px;
+}
+.section-title span { color: #e31e24; }
+
+/* ── Categories ─────────────────────────────────────────── */
+.cat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+.cat-card {
+    background: #161616;
+    border: 1px solid #222;
+    border-radius: 12px;
+    padding: 28px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color .2s, transform .2s;
+    text-decoration: none;
+    display: block;
+}
+.cat-card:hover { border-color: #e31e24; transform: translateY(-4px); }
+.cat-card-icon  { font-size: 36px; margin-bottom: 12px; display: block; }
+.cat-card-name  { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 4px; display: block; }
+.cat-card-count { font-size: 12px; color: #666; display: block; }
+
+/* ── Products strip ─────────────────────────────────────── */
+.products-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+.view-all-link {
+    color: #e31e24;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.products-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+.prod-card {
+    background: #161616;
+    border: 1px solid #222;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color .2s, transform .15s;
+    cursor: pointer;
+}
+.prod-card:hover { border-color: #e31e24; transform: translateY(-3px); }
+.prod-img {
+    aspect-ratio: 1/1;
+    background: #1f1f1f;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.prod-img img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform .3s;
+}
+.prod-card:hover .prod-img img { transform: scale(1.05); }
+.prod-img-placeholder { font-size: 48px; }
+
+.prod-body    { padding: 14px; }
+.prod-cat     { font-size: 11px; color: #666; letter-spacing: 0.5px; text-transform: uppercase; }
+.prod-name    { font-size: 14px; font-weight: 600; color: #fff; margin: 5px 0; }
+.prod-price   { font-size: 17px; font-weight: 700; color: #e31e24; margin-bottom: 10px; }
+.prod-stars   { color: #f5a623; font-size: 12px; margin-bottom: 12px; }
+.prod-stars span { color: #555; font-size: 11px; margin-left: 4px; }
+.add-btn {
+    width: 100%;
+    background: #222;
+    color: #fff;
+    border: 1px solid #2a2a2a;
+    border-radius: 6px;
+    padding: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s, border-color .2s;
+    font-family: inherit;
+    text-align: center;
+    display: block;
+}
+.add-btn:hover { background: #e31e24; border-color: #e31e24; }
+
+/* ── Brands ─────────────────────────────────────────────── */
+.brands-section {
+    background: #111;
+    padding: 50px 60px;
+    text-align: center;
+    border-top: 1px solid #1e1e1e;
+    border-bottom: 1px solid #1e1e1e;
+}
+.brands-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+.brand-chip {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: #333;
+    letter-spacing: 2px;
+    transition: color .2s;
+    text-transform: uppercase;
+}
+.brand-chip:hover { color: #fff; }
+
+.brand-logo {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+    filter: grayscale(100%) brightness(0.4);
+    transition: filter .25s;
+}
+.brand-logo:hover { filter: grayscale(0%) brightness(1); }
+
+/* ── CTA Banner ─────────────────────────────────────────── */
+.cta-section {
+    margin: 80px 60px;
+    background: linear-gradient(135deg, #1a0404 0%, #2a0808 50%, #1a0404 100%);
+    border: 1px solid rgba(227,30,36,.3);
+    border-radius: 16px;
+    padding: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    flex-wrap: wrap;
+    position: relative;
+    overflow: hidden;
+}
+.cta-section::before {
+    content: '';
+    position: absolute;
+    right: -50px; top: -50px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(227,30,36,.2) 0%, transparent 70%);
+}
+.cta-text { position: relative; z-index: 1; }
+.cta-text h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    font-weight: 400;
+    color: #fff;
+    text-transform: uppercase;
+    margin: 0 0 10px;
+    letter-spacing: 2px;
+}
+.cta-text h2 span { color: #e31e24; }
+.cta-text p { color: #999; font-size: 15px; margin: 0; }
+.cta-action { position: relative; z-index: 1; }
+.btn-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #e31e24;
+    color: #fff;
+    padding: 15px 36px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    transition: background .2s;
+}
+.btn-cta:hover { background: #c2161b; }
+
+/* ── Footer ─────────────────────────────────────────────── */
+.landing-footer {
+    background: #0a0a0a;
+    border-top: 1px solid #1a1a1a;
+    padding: 50px 60px 30px;
+}
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+.footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: #fff;
+    margin-bottom: 12px;
+    display: block;
+}
+.footer-logo span { color: #e31e24; }
+.footer-desc { font-size: 13px; color: #555; line-height: 1.6; max-width: 240px; }
+.footer-col h5 {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #888;
+    text-transform: uppercase;
+    margin: 0 0 16px;
+}
+.footer-col a {
+    display: block;
+    font-size: 13px;
+    color: #555;
+    margin-bottom: 10px;
+    transition: color .2s;
+}
+.footer-col a:hover { color: #fff; }
+.footer-bottom {
+    border-top: 1px solid #1a1a1a;
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.footer-copy  { font-size: 12px; color: #444; }
+.footer-links { display: flex; gap: 20px; }
+.footer-links a { font-size: 12px; color: #444; transition: color .2s; }
+.footer-links a:hover { color: #fff; }
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 1100px) {
+    .cat-grid, .products-strip { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+    .landing-header { padding: 14px 24px; }
+    .hero-section { padding: 0 24px; }
+    .hero-right { display: none; }
+    .hero-left  { max-width: 100%; }
+    .trust-section, .section, .brands-section { padding-left: 24px; padding-right: 24px; }
+    .cta-section { margin: 40px 24px; padding: 36px 24px; }
+    .landing-footer { padding: 40px 24px 24px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+    .landing-nav { display: none; }
+}
+@media (max-width: 480px) {
+    .cat-grid, .products-strip { grid-template-columns: 1fr; }
+}

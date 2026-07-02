@@ -1,0 +1,167 @@
+/* ============================================================
+   KelvinoSport — Cart CSS
+   ============================================================ */
+
+.cart-wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 36px 32px;
+}
+.cart-title {
+    color: #fff;
+    font-size: 22px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 24px;
+}
+.cart-empty {
+    background: #141414;
+    border: 1px solid #1e1e1e;
+    border-radius: 12px;
+    padding: 60px;
+    text-align: center;
+    color: #666;
+}
+.cart-empty p { font-size: 16px; margin-bottom: 20px; }
+
+/* Cart table */
+.cart-table {
+    background: #141414;
+    border: 1px solid #1e1e1e;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 24px;
+}
+.cart-row {
+    display: grid;
+    grid-template-columns: 2.5fr 1fr 1.5fr 1fr 0.5fr;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid #1e1e1e;
+    gap: 10px;
+}
+.cart-row:last-child { border-bottom: none; }
+.cart-header-row {
+    background: #111;
+    color: #555;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.col-product { display: flex; align-items: center; gap: 14px; }
+.cart-img {
+    width: 60px;
+    height: 60px;
+    background: #1a1a1a;
+    border-radius: 8px;
+    flex-shrink: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #222;
+}
+.cart-img img { width: 100%; height: 100%; object-fit: cover; }
+.cart-img .no-image { color: #444; font-size: 10px; }
+.cart-name { color: #fff; font-size: 14px; font-weight: 600; line-height: 1.3; }
+.col-price { color: #ccc; font-size: 14px; }
+.col-subtotal { color: #e31e24; font-size: 15px; font-weight: 700; }
+
+.qty-form { display: flex; gap: 6px; align-items: center; }
+.qty-form input {
+    width: 58px;
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 6px;
+    color: #fff;
+    padding: 7px;
+    font-size: 13px;
+    text-align: center;
+    outline: none;
+    transition: border-color .2s;
+}
+.qty-form input:focus { border-color: #e31e24; }
+.qty-form button {
+    background: #222;
+    border: 1px solid #2a2a2a;
+    color: #ccc;
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-size: 11px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .2s;
+}
+.qty-form button:hover { background: #2a2a2a; }
+.remove-btn {
+    background: none;
+    border: none;
+    color: #444;
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1;
+    transition: color .2s;
+    padding: 4px 8px;
+}
+.remove-btn:hover { color: #e31e24; }
+
+/* Cart summary */
+.cart-summary {
+    background: #141414;
+    border: 1px solid #1e1e1e;
+    border-radius: 12px;
+    padding: 22px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+.summary-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #aaa;
+    font-size: 15px;
+}
+.summary-row strong { color: #e31e24; font-size: 20px; font-weight: 800; }
+.cart-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.continue-btn {
+    display: inline-flex;
+    align-items: center;
+    background: #1e1e1e;
+    color: #fff;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    padding: 12px 22px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s;
+    text-decoration: none;
+}
+.continue-btn:hover { background: #2a2a2a; }
+.checkout-btn {
+    display: inline-flex;
+    align-items: center;
+    background: #e31e24;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 28px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s, transform .15s;
+    text-decoration: none;
+}
+.checkout-btn:hover { background: #c2161b; transform: translateY(-1px); }
+
+@media (max-width: 700px) {
+    .cart-row { grid-template-columns: 1fr; gap: 8px; }
+    .cart-header-row { display: none; }
+    .cart-wrapper { padding: 20px 16px; }
+    .cart-summary { flex-direction: column; align-items: flex-start; }
+}
